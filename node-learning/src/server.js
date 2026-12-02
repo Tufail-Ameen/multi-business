@@ -1,5 +1,7 @@
+require("./config/env");
+
 const { createApp } = require("./app");
-const { connectDatabase } = require("./db/client");
+const { connectDatabase } = require("./db/connection");
 
 async function createServerApp() {
   if (globalThis.__invoiceApp) return globalThis.__invoiceApp;

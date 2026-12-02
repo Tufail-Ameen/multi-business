@@ -1,3 +1,4 @@
+require("../src/config/env");
 const { MongoClient } = require("mongodb");
 const {
   PLATFORM_MANAGE_BUSINESSES,

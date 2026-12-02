@@ -1,3 +1,4 @@
+require("../src/config/env");
 const { MongoClient } = require("mongodb");
 const { syncDiskProductImagesToMongo } = require("../src/modules/catalog/productImage");
 

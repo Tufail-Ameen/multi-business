@@ -3,13 +3,14 @@
  * Does not run on migrate / start. Does not create businesses.
  *
  * Usage:
- *   node --env-file=.env scripts/import-business-clients.js \
+ *   node scripts/import-business-clients.js \
  *     --file=scripts/data/clients-tufail-traders.json \
  *     --business-id=22af2885-7a6e-4ad1-84c4-e0ddeba9cb8c
  *
  * Optional:
  *   --dry-run   print counts, do not write
  */
+require("../src/config/env");
 const fs = require("fs");
 const path = require("path");
 const { MongoClient } = require("mongodb");

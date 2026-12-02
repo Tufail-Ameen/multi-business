@@ -5,7 +5,7 @@ const {
   hasBusinessPermission,
   sanitizeBusinessPermissions,
   SYSTEM_ROLE_TEMPLATES,
-} = require("../permissions");
+} = require("../src/shared/permissions");
 
 const tests = [];
 function test(name, run) {

@@ -4,7 +4,7 @@
  * same transaction as each movement.
  */
 
-const { nextTenantId, ensureBusinessSettings } = require("./database");
+const { nextTenantId, ensureBusinessSettings } = require("../../db/database");
 
 const MOVEMENT_TYPES = Object.freeze({
   OPENING_STOCK: "OPENING_STOCK",

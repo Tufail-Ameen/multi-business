@@ -4,10 +4,10 @@
  */
 
 const crypto = require("crypto");
-const { nextTenantId } = require("./database");
-const { writeAuditLog, actorDisplayName } = require("./audit");
-const { parseListPagination, paginateFind } = require("./pagination");
-const { sortCatalogItems } = require("./catalogSort");
+const { nextTenantId } = require("../../db/database");
+const { writeAuditLog, actorDisplayName } = require("../../shared/audit");
+const { parseListPagination, paginateFind } = require("../../shared/pagination");
+const { sortCatalogItems } = require("../catalog/catalogSort");
 
 const RATE_LIST_STATUSES = Object.freeze({
   DRAFT: "DRAFT",

@@ -10,7 +10,7 @@
  * Supplier.currentBalance is a cache updated in the same transaction.
  */
 
-const { nextTenantId } = require("./database");
+const { nextTenantId } = require("../../db/database");
 
 const ENTRY_TYPES = Object.freeze({
   PURCHASE: "PURCHASE",

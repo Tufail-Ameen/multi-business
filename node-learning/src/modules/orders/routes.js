@@ -12,24 +12,24 @@
  */
 
 const crypto = require("crypto");
-const { nextTenantId, ensureBusinessSettings } = require("./database");
-const { writeAuditLog, actorDisplayName } = require("./audit");
+const { nextTenantId, ensureBusinessSettings } = require("../../db/database");
+const { writeAuditLog, actorDisplayName } = require("../../shared/audit");
 const {
   insertInvoiceDocument,
   withOptionalTransaction,
   INVOICE_STATUSES,
-} = require("./invoice-routes");
+} = require("../invoices/routes");
 const {
   RATE_LIST_STATUSES,
   loadProductsForRateList,
   publicStoreFromRateList,
-} = require("./rate-list-routes");
+} = require("../rate-lists/routes");
 const {
   escapeRegex,
   parseListPagination,
   paginateArray,
-} = require("./pagination");
-const { sortCatalogItems } = require("./catalogSort");
+} = require("../../shared/pagination");
+const { sortCatalogItems } = require("../catalog/catalogSort");
 
 const ORDER_STATUSES = Object.freeze({
   PLACED: "placed",

@@ -2,7 +2,7 @@ const crypto = require("crypto");
 const {
   OWNER_PERMISSIONS,
   SYSTEM_ROLE_TEMPLATES,
-} = require("./permissions");
+} = require("../shared/permissions");
 
 function newId() {
   return crypto.randomUUID();

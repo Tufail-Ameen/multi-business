@@ -320,10 +320,6 @@ export default function StockPage() {
               setFormOpen(true);
             }}
             onDelete={removeProduct}
-            onSelectProduct={(product) => {
-              setSelectedProductId(String(product.id));
-              setTab("movements");
-            }}
           />
         </section>
       )}

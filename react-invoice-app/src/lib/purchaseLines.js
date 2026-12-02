@@ -87,6 +87,7 @@ export function patchPurchaseLine(line, field, value) {
   return { ...line, [field]: value };
 }
 
+/** Optional helper (e.g. “Use rate”). New-purchase form does not auto-fill catalog cost on product select. */
 export function applyProductCost(line, productId, unitCost) {
   const next = { ...line, productId };
   if (line.costSource === "total" && toNumber(line.lineAmount) != null) {

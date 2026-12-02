@@ -1,11 +1,11 @@
 const assert = require("node:assert/strict");
-const { createApp } = require("../app-http");
+const { createApp } = require("../src/app");
 const {
   PLATFORM_MANAGE_BUSINESSES,
   hashPassword,
   signJwt,
-} = require("../auth");
-const { newId, runMigrations } = require("../database");
+} = require("../src/shared/auth");
+const { newId, runMigrations } = require("../src/db/database");
 const { createTestMongo, cleanupTestMongo } = require("./mongo-test-env");
 
 let mongoEnv;

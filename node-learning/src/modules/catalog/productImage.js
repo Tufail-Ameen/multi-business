@@ -27,7 +27,7 @@ const MAX_IMAGE_BYTES = 1.5 * 1024 * 1024;
 const PRODUCT_IMAGES = "product_images";
 
 function uploadsRoot() {
-  return process.env.UPLOADS_DIR || path.join(__dirname, "uploads");
+  return process.env.UPLOADS_DIR || path.join(__dirname, "..", "..", "..", "uploads");
 }
 
 function isAllowedImageUrl(value) {

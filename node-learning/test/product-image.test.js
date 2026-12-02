@@ -4,7 +4,7 @@ const {
   isAllowedImageUrl,
   parseStoredImagePath,
   parseImageBase64,
-} = require("../product-image");
+} = require("../src/modules/catalog/productImage");
 
 test("allows http(s) and /uploads image URLs", () => {
   assert.equal(isAllowedImageUrl("https://cdn.example.com/a.png"), true);

@@ -8,9 +8,9 @@
  * DELETE /invoices/:id
  */
 
-const { nextTenantId, ensureBusinessSettings } = require("./database");
-const { writeAuditLog, actorDisplayName } = require("./audit");
-const { MOVEMENT_TYPES, applyMovement } = require("./stockService");
+const { nextTenantId, ensureBusinessSettings } = require("../../db/database");
+const { writeAuditLog, actorDisplayName } = require("../../shared/audit");
+const { MOVEMENT_TYPES, applyMovement } = require("../catalog/stockService");
 
 const INVOICE_STATUSES = Object.freeze({
   DRAFT: "draft",

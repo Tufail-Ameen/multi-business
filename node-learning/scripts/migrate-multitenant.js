@@ -1,5 +1,5 @@
 const { MongoClient } = require("mongodb");
-const { runMigrations } = require("./database");
+const { runMigrations } = require("../src/db/database");
 
 async function migrate() {
   const uri = process.env.MONGODB_URI;

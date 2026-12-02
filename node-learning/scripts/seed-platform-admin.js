@@ -2,8 +2,8 @@ const { MongoClient } = require("mongodb");
 const {
   PLATFORM_MANAGE_BUSINESSES,
   hashPassword,
-} = require("./auth");
-const { newId, runMigrations } = require("./database");
+} = require("../src/shared/auth");
+const { newId, runMigrations } = require("../src/db/database");
 
 async function seedPlatformAdmin() {
   const uri = process.env.MONGODB_URI;

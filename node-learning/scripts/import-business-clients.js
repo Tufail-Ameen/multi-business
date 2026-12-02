@@ -3,8 +3,8 @@
  * Does not run on migrate / start. Does not create businesses.
  *
  * Usage:
- *   node --env-file=.env import-business-clients.js \
- *     --file=clients-tufail-traders.json \
+ *   node --env-file=.env scripts/import-business-clients.js \
+ *     --file=scripts/data/clients-tufail-traders.json \
  *     --business-id=22af2885-7a6e-4ad1-84c4-e0ddeba9cb8c
  *
  * Optional:
@@ -13,7 +13,7 @@
 const fs = require("fs");
 const path = require("path");
 const { MongoClient } = require("mongodb");
-const { nextTenantId } = require("./database");
+const { nextTenantId } = require("../src/db/database");
 
 function argValue(flag, fallback = null) {
   const exact = process.argv.find((arg) => arg.startsWith(`${flag}=`));

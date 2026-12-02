@@ -2,21 +2,21 @@
  * Phase 3 — Suppliers, Purchases, Supplier Payments & Ledger.
  */
 
-const { nextTenantId } = require("./database");
-const { writeAuditLog, actorDisplayName } = require("./audit");
-const { MOVEMENT_TYPES, applyMovement } = require("./stockService");
+const { nextTenantId } = require("../../db/database");
+const { writeAuditLog, actorDisplayName } = require("../../shared/audit");
+const { MOVEMENT_TYPES, applyMovement } = require("../catalog/stockService");
 const {
   ENTRY_TYPES,
   getSupplierFinancialSummary,
   appendLedgerEntry,
-} = require("./supplierLedgerService");
-const { parseContact } = require("./validation");
-const { parseListPagination, paginateFind } = require("./pagination");
+} = require("./ledgerService");
+const { parseContact } = require("../../shared/validation");
+const { parseListPagination, paginateFind } = require("../../shared/pagination");
 const {
   getPurchasePriceReport,
   getPurchasePriceDetail,
   getPurchasePriceHints,
-} = require("./purchasePriceService");
+} = require("./priceService");
 
 const SUPPLIER_STATUSES = Object.freeze({
   ACTIVE: "ACTIVE",

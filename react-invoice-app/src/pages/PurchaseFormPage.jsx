@@ -10,7 +10,6 @@ import PurchaseRateHint from "../components/purchases/PurchaseRateHint";
 import { useProducts } from "../hooks/useProducts";
 import { useSuppliers } from "../hooks/useSuppliers";
 import {
-  applyProductCost,
   emptyPurchaseLine,
   patchPurchaseLine,
   purchaseLineFromItem,
@@ -98,12 +97,12 @@ export default function PurchaseFormPage() {
   };
 
   const onProductChange = (key, productId) => {
-    const product = products.find((p) => String(p.id) === String(productId));
-    const catalogCost = product?.purchasePrice ?? product?.costPrice ?? "";
     setLines((prev) =>
-      prev.map((line) =>
-        line.key === key ? applyProductCost(line, productId, catalogCost) : line
-      )
+      prev.map((line) => {
+        if (line.key !== key) return line;
+        // Keep qty / amounts the user typed — never auto-fill catalog purchase price.
+        return { ...line, productId };
+      })
     );
   };
 
@@ -114,8 +113,8 @@ export default function PurchaseFormPage() {
         productId: Number(line.productId),
         quantity: Number(line.quantity),
         unitCost: line.unitCost === "" ? NaN : Number(line.unitCost),
-        discount: Number(line.discount) || 0,
-        tax: Number(line.tax) || 0,
+        discount: 0,
+        tax: 0,
       }));
 
     if (!items.length) {
@@ -127,7 +126,7 @@ export default function PurchaseFormPage() {
       return;
     }
     if (items.some((item) => !Number.isFinite(item.unitCost) || item.unitCost < 0)) {
-      toast.error("Enter a total so piece cost can be calculated");
+      toast.error("Enter cost (or total) for each line");
       return;
     }
 
@@ -170,15 +169,19 @@ export default function PurchaseFormPage() {
         onSubmit={saveDraft}
       >
         <Form className="form-card purchase-form-card">
-          <div className="purchase-form-head">
+          <header className="purchase-form-head">
             <div>
-              <h1 className="purchase-form-title">{isEdit ? "Edit draft" : "New purchase"}</h1>
+              <div className="purchase-form-title-row">
+                <h1 className="purchase-form-title">
+                  {isEdit ? "Edit draft" : "New purchase"}
+                </h1>
+                <span className="purchase-form-status">Draft</span>
+              </div>
               <p className="purchase-form-hint">
-                Saves as draft. Stock increases when you confirm on the detail page.
+                Saved as draft — stock updates when you confirm later.
               </p>
             </div>
-            <span className="btn draftbtn px-3 py-1">Draft</span>
-          </div>
+          </header>
 
           <div className="purchase-form-meta">
             <div className="invoice-field">
@@ -217,44 +220,32 @@ export default function PurchaseFormPage() {
           <PurchaseLines
             lines={lines}
             products={products}
-            preview={preview}
             filledCount={filledCount}
             updateLine={updateLine}
             onProductChange={onProductChange}
             setLines={setLines}
           />
 
-          <div className="purchase-form-totals">
-            <div>
-              <span>Subtotal</span>
-              <strong>{formatAmount("Rs", preview.subtotal)}</strong>
+          <footer className="purchase-form-footer">
+            <div className="purchase-form-actions">
+              <button type="submit" className="btn input-clr1 save-changes py-2 px-4">
+                Save Draft
+              </button>
+              <button
+                type="button"
+                className="btn cancel py-2 px-3"
+                onClick={() => navigate(isEdit ? `/purchases/${id}` : "/purchases")}
+              >
+                Cancel
+              </button>
             </div>
-            <div>
-              <span>Discount</span>
-              <strong>{formatAmount("Rs", preview.discount)}</strong>
+            <div className="purchase-form-totals purchase-form-totals--simple">
+              <div className="is-grand">
+                <span>Grand total</span>
+                <strong>{formatAmount("Rs", preview.grandTotal)}</strong>
+              </div>
             </div>
-            <div>
-              <span>Tax</span>
-              <strong>{formatAmount("Rs", preview.tax)}</strong>
-            </div>
-            <div className="is-grand">
-              <span>Grand total</span>
-              <strong>{formatAmount("Rs", preview.grandTotal)}</strong>
-            </div>
-          </div>
-
-          <div className="purchase-form-actions">
-            <button type="submit" className="btn input-clr1 save-changes py-2 px-4">
-              Save Draft
-            </button>
-            <button
-              type="button"
-              className="btn cancel py-2 px-3"
-              onClick={() => navigate(isEdit ? `/purchases/${id}` : "/purchases")}
-            >
-              Cancel
-            </button>
-          </div>
+          </footer>
         </Form>
       </Formik>
     </div>
@@ -264,7 +255,6 @@ export default function PurchaseFormPage() {
 function PurchaseLines({
   lines,
   products,
-  preview,
   filledCount,
   updateLine,
   onProductChange,
@@ -274,148 +264,111 @@ function PurchaseLines({
 
   return (
     <section className="invoice-lines-card purchase-lines-card">
-      <div className="invoice-lines-head">
-        <div>
-          <h2 className="invoice-lines-title">Line items</h2>
-          <p className="invoice-lines-hint">Enter qty and total — piece cost fills in automatically.</p>
-        </div>
+      <div className="invoice-lines-head purchase-lines-head">
+        <h2 className="invoice-lines-title">Products</h2>
         <span className="invoice-lines-count">
           {filledCount} {filledCount === 1 ? "item" : "items"}
         </span>
       </div>
 
       <div className="purchase-line-row is-head" aria-hidden="true">
-        <span>Product</span>
-        <span>Qty</span>
-        <span>Total</span>
-        <span>Cost</span>
-        <span>Disc.</span>
-        <span>Tax</span>
-        <span>Line</span>
-        <span />
+        <span className="purchase-cell-product">Product</span>
+        <span className="purchase-cell-qty">Qty</span>
+        <span className="purchase-cell-cost">Cost</span>
+        <span className="purchase-cell-total">Total</span>
+        <span className="purchase-cell-remove" />
       </div>
 
       <div className="invoice-lines-list">
-        {lines.map((line, index) => {
-          const hasCost = line.unitCost !== "" && Number.isFinite(Number(line.unitCost));
-          return (
-            <div
-              key={line.key}
-              className={`purchase-line-row${line.productId ? " is-filled" : ""}`}
+        {lines.map((line) => (
+          <div key={line.key} className="purchase-line-row">
+            <label className="invoice-label purchase-cell-product">Product</label>
+            <select
+              className="form-select input-settings purchase-cell-product"
+              value={line.productId}
+              onChange={(e) => onProductChange(line.key, e.target.value)}
             >
-              <label className="invoice-label">Product</label>
-              <select
-                className="form-select input-settings"
-                value={line.productId}
-                onChange={(e) => onProductChange(line.key, e.target.value)}
-              >
-                <option value="">Select product…</option>
-                {products.map((p) => (
-                  <option key={p.id} value={String(p.id)}>
-                    {p.name}
-                    {p.sku ? ` (${p.sku})` : ""}
-                  </option>
-                ))}
-              </select>
+              <option value="">Select product…</option>
+              {products.map((p) => (
+                <option key={p.id} value={String(p.id)}>
+                  {p.name}
+                  {p.sku ? ` (${p.sku})` : ""}
+                </option>
+              ))}
+            </select>
 
-              <label className="invoice-label">Qty</label>
-              <input
-                type="number"
-                min="0"
-                step="any"
-                inputMode="decimal"
-                className="form-control input-settings"
-                placeholder="0"
-                value={line.quantity}
-                onChange={(e) => updateLine(line.key, "quantity", e.target.value)}
-              />
+            <label className="invoice-label purchase-cell-qty">Qty</label>
+            <input
+              type="number"
+              min="0"
+              step="any"
+              inputMode="decimal"
+              className="form-control input-settings purchase-cell-qty"
+              placeholder="0"
+              value={line.quantity}
+              onChange={(e) => updateLine(line.key, "quantity", e.target.value)}
+            />
 
-              <label className="invoice-label">Total</label>
-              <input
-                type="number"
-                min="0"
-                step="0.01"
-                inputMode="decimal"
-                className="form-control input-settings purchase-line-total-input"
-                placeholder="0"
-                value={line.lineAmount}
-                onChange={(e) => updateLine(line.key, "lineAmount", e.target.value)}
-              />
+            <label className="invoice-label purchase-cell-cost">Cost</label>
+            <input
+              type="number"
+              min="0"
+              step="0.01"
+              inputMode="decimal"
+              className={`form-control input-settings purchase-cell-cost purchase-line-cost${
+                line.costSource === "total" ? " is-auto" : ""
+              }`}
+              placeholder="0.00"
+              value={line.unitCost}
+              onChange={(e) => updateLine(line.key, "unitCost", e.target.value)}
+              aria-label="Unit cost"
+            />
 
-              <label className="invoice-label">Cost</label>
-              <input
-                type="number"
-                min="0"
-                step="0.01"
-                inputMode="decimal"
-                className={`form-control input-settings purchase-line-cost${
-                  line.costSource === "total" ? " is-auto" : ""
-                }`}
-                placeholder="—"
-                value={line.unitCost}
-                onChange={(e) => updateLine(line.key, "unitCost", e.target.value)}
-                aria-label="Piece cost"
-              />
+            <label className="invoice-label purchase-cell-total">Total</label>
+            <input
+              type="number"
+              min="0"
+              step="0.01"
+              inputMode="decimal"
+              className={`form-control input-settings purchase-cell-total purchase-line-total-input${
+                line.costSource === "unit" ? " is-auto" : ""
+              }`}
+              placeholder="0.00"
+              value={line.lineAmount}
+              onChange={(e) => updateLine(line.key, "lineAmount", e.target.value)}
+            />
 
-              <label className="invoice-label">Disc.</label>
-              <input
-                type="number"
-                min="0"
-                step="0.01"
-                inputMode="decimal"
-                className="form-control input-settings"
-                value={line.discount}
-                onChange={(e) => updateLine(line.key, "discount", e.target.value)}
-              />
+            <button
+              type="button"
+              className="invoice-line-remove purchase-cell-remove"
+              disabled={lines.length <= 1}
+              onClick={() => setLines((prev) => prev.filter((l) => l.key !== line.key))}
+              aria-label="Remove line"
+            >
+              <FontAwesomeIcon icon={faTrash} />
+            </button>
 
-              <label className="invoice-label">Tax</label>
-              <input
-                type="number"
-                min="0"
-                step="0.01"
-                inputMode="decimal"
-                className="form-control input-settings"
-                value={line.tax}
-                onChange={(e) => updateLine(line.key, "tax", e.target.value)}
-              />
-
-              <label className="invoice-label">Line</label>
-              <div className={`purchase-line-net${hasCost ? "" : " is-empty"}`}>
-                {hasCost ? formatAmount("Rs", preview.lineTotals[index]) : "—"}
+            {line.productId ? (
+              <div className="purchase-line-hint">
+                <PurchaseRateHint
+                  productId={line.productId}
+                  supplierId={values.supplierId}
+                  onUseRate={(unitCost) => updateLine(line.key, "unitCost", unitCost)}
+                />
               </div>
-
-              <button
-                type="button"
-                className="invoice-line-remove"
-                disabled={lines.length <= 1}
-                onClick={() => setLines((prev) => prev.filter((l) => l.key !== line.key))}
-                aria-label="Remove line"
-              >
-                <FontAwesomeIcon icon={faTrash} />
-              </button>
-
-              {line.productId ? (
-                <div className="purchase-line-hint">
-                  <PurchaseRateHint
-                    productId={line.productId}
-                    supplierId={values.supplierId}
-                    onUseRate={(unitCost) => updateLine(line.key, "unitCost", unitCost)}
-                  />
-                </div>
-              ) : null}
-            </div>
-          );
-        })}
+            ) : null}
+          </div>
+        ))}
       </div>
 
-      <div className="invoice-lines-add">
+      <div className="invoice-lines-add purchase-lines-add">
         <button
           type="button"
           className="invoice-add-line"
           onClick={() => setLines((prev) => [...prev, emptyPurchaseLine()])}
         >
           <FontAwesomeIcon icon={faPlus} />
-          Add line
+          Add product
         </button>
       </div>
     </section>

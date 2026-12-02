@@ -4,7 +4,7 @@ const {
   moneyDiff,
   summarizeProductPrices,
   buildPurchasePriceHints,
-} = require("../purchasePriceService");
+} = require("../src/modules/purchases/priceService");
 
 const tests = [];
 function test(name, run) {

@@ -3,8 +3,8 @@
  * categories, products, product variants, stock adjust / opening / low-stock.
  */
 
-const { nextTenantId } = require("./database");
-const { writeAuditLog, actorDisplayName } = require("./audit");
+const { nextTenantId } = require("../../db/database");
+const { writeAuditLog, actorDisplayName } = require("../../shared/audit");
 const {
   MOVEMENT_TYPES,
   getCurrentStock,
@@ -17,12 +17,12 @@ const {
   parseImageBase64,
   saveProductImageBuffer,
   removeProductImage,
-} = require("./product-image");
+} = require("./productImage");
 const {
   parseListPagination,
   paginateFind,
   paginateArray,
-} = require("./pagination");
+} = require("../../shared/pagination");
 const { categoryRankMaps, sortCatalogItems, stampedSortOrder } = require("./catalogSort");
 
 function toOptionalString(value) {

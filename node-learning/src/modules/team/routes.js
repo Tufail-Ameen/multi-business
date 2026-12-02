@@ -1,11 +1,11 @@
 const {
   sanitizeBusinessPermissions,
   slugifyRoleName,
-} = require("./permissions");
-const { writeAuditLog, actorDisplayName } = require("./audit");
-const { hashPassword } = require("./auth");
-const { newId } = require("./database");
-const { parseListPagination, paginateArray, paginateFind } = require("./pagination");
+} = require("../../shared/permissions");
+const { writeAuditLog, actorDisplayName } = require("../../shared/audit");
+const { hashPassword } = require("../../shared/auth");
+const { newId } = require("../../db/database");
+const { parseListPagination, paginateArray, paginateFind } = require("../../shared/pagination");
 
 function publicRole(role) {
   return {

@@ -3,8 +3,8 @@
  * Does not run on migrate / start. Does not create businesses.
  *
  * Usage:
- *   node --env-file=.env import-business-catalog.js \
- *     --file=catalog-tufail-traders.json \
+ *   node --env-file=.env scripts/import-business-catalog.js \
+ *     --file=scripts/data/catalog-tufail-traders.json \
  *     --business-id=22af2885-7a6e-4ad1-84c4-e0ddeba9cb8c
  *
  * Optional:
@@ -13,12 +13,12 @@
 const fs = require("fs");
 const path = require("path");
 const { MongoClient } = require("mongodb");
-const { nextTenantId } = require("./database");
+const { nextTenantId } = require("../src/db/database");
 const {
   MOVEMENT_TYPES,
   applyMovementTransactional,
   stockFieldsFromQuantity,
-} = require("./stockService");
+} = require("../src/modules/catalog/stockService");
 
 function argValue(flag, fallback = null) {
   const exact = process.argv.find((arg) => arg.startsWith(`${flag}=`));

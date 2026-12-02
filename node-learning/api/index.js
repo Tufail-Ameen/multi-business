@@ -1,4 +1,4 @@
-const { createServerApp } = require("../app-http");
+const { createServerApp } = require("../src/server");
 
 let appPromise;
 

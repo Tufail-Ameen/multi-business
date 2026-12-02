@@ -1,5 +1,5 @@
 const { MongoClient } = require("mongodb");
-const { syncDiskProductImagesToMongo } = require("./product-image");
+const { syncDiskProductImagesToMongo } = require("../src/modules/catalog/productImage");
 
 async function main() {
   const uri = process.env.MONGODB_URI;

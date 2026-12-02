@@ -6,7 +6,7 @@ const {
   MOVEMENT_TYPES,
   MOVEMENT_TYPE_SET,
   stockFieldsFromQuantity,
-} = require("../stockService");
+} = require("../src/modules/catalog/stockService");
 
 const tests = [];
 function test(name, run) {

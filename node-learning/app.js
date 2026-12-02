@@ -6,7 +6,7 @@ if (fs.existsSync(envPath) && typeof process.loadEnvFile === "function") {
   process.loadEnvFile(envPath);
 }
 
-const { start } = require("./app-http");
+const { start } = require("./src/server");
 
 start().catch((error) => {
   console.error(error);

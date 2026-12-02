@@ -1,5 +1,5 @@
 const assert = require("node:assert/strict");
-const { CONTACT_ERROR, parseContact, sanitizeContact } = require("../validation");
+const { CONTACT_ERROR, parseContact, sanitizeContact } = require("../src/shared/validation");
 
 const tests = [];
 function test(name, run) {

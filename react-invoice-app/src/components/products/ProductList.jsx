@@ -18,7 +18,37 @@ function formatMoney(value) {
   return formatAmount("Rs", value);
 }
 
-function ProductImageModal({ product, onClose }) {
+function hasPrintRate(value) {
+  return value !== null && value !== undefined && value !== "";
+}
+
+function PrintedValue({ value }) {
+  if (!hasPrintRate(value)) {
+    return <span className="open-print-badge">open print</span>;
+  }
+  return formatMoney(value);
+}
+
+function statusLabel(product) {
+  if (product.stockStatus === "LOW_STOCK") return "Low stock";
+  return formatCell(product.status);
+}
+
+function statusClass(product) {
+  if (product.stockStatus === "LOW_STOCK") return "inactive";
+  return product.status === "active" ? "active" : "inactive";
+}
+
+function DetailRow({ label, children }) {
+  return (
+    <div className="product-detail-row">
+      <dt>{label}</dt>
+      <dd>{children}</dd>
+    </div>
+  );
+}
+
+function ProductDetailModal({ product, onClose }) {
   useEffect(() => {
     const onKeyDown = (event) => {
       if (event.key === "Escape") onClose?.();
@@ -32,19 +62,21 @@ function ProductImageModal({ product, onClose }) {
     };
   }, [onClose]);
 
+  const imageSrc = product.imageUrl ? productImageSrc(product.imageUrl) : null;
+
   return (
     <div className="invoice-modal" onClick={onClose} role="presentation">
       <div
-        className="invoice-modal-panel product-image-modal-panel"
+        className="invoice-modal-panel product-detail-modal-panel"
         onClick={(event) => event.stopPropagation()}
         role="dialog"
         aria-modal="true"
-        aria-labelledby="product-image-modal-title"
+        aria-labelledby="product-detail-modal-title"
       >
         <header className="invoice-modal-head">
           <div>
-            <p className="invoice-modal-kicker">Product photo</p>
-            <h2 id="product-image-modal-title" className="invoice-modal-title">
+            <p className="invoice-modal-kicker">Product details</p>
+            <h2 id="product-detail-modal-title" className="invoice-modal-title">
               {product.name}
             </h2>
           </div>
@@ -57,8 +89,54 @@ function ProductImageModal({ product, onClose }) {
             <FontAwesomeIcon icon={faXmark} />
           </button>
         </header>
-        <div className="product-image-modal-body">
-          <img src={productImageSrc(product.imageUrl)} alt={product.name} />
+
+        <div className="product-detail-modal-body">
+          <div className="product-detail-photo">
+            {imageSrc ? (
+              <img src={imageSrc} alt={product.name} />
+            ) : (
+              <div className="product-detail-photo-empty">
+                <span>No photo</span>
+              </div>
+            )}
+          </div>
+
+          <dl className="product-detail-grid">
+            {product.brand ? (
+              <DetailRow label="Brand">{product.brand}</DetailRow>
+            ) : null}
+            <DetailRow label="Category">
+              {product.category ? (
+                <span className="category-badge">{product.category}</span>
+              ) : (
+                "—"
+              )}
+            </DetailRow>
+            {product.sku ? <DetailRow label="SKU">{product.sku}</DetailRow> : null}
+            {product.barcode ? (
+              <DetailRow label="Barcode">{product.barcode}</DetailRow>
+            ) : null}
+            <DetailRow label="Purchase">{formatMoney(product.purchasePrice)}</DetailRow>
+            <DetailRow label="Sale">{formatMoney(product.salePrice)}</DetailRow>
+            <DetailRow label="Printed">
+              <PrintedValue value={product.printRate} />
+            </DetailRow>
+            <DetailRow label="Stock">
+              <strong>{formatCell(product.currentStock)}</strong>
+            </DetailRow>
+            <DetailRow label="Min stock">
+              {formatCell(product.minimumStockLevel)}
+            </DetailRow>
+            <DetailRow label="Unit">{formatCell(product.unit)}</DetailRow>
+            <DetailRow label="Status">
+              <span className={`status-badge ${statusClass(product)}`}>
+                {statusLabel(product)}
+              </span>
+            </DetailRow>
+            {product.description ? (
+              <DetailRow label="Description">{product.description}</DetailRow>
+            ) : null}
+          </dl>
         </div>
       </div>
     </div>
@@ -72,9 +150,8 @@ export default function ProductList({
   onSearchChange,
   onEdit,
   onDelete,
-  onSelectProduct,
 }) {
-  const [previewProduct, setPreviewProduct] = useState(null);
+  const [detailProduct, setDetailProduct] = useState(null);
   const { activeIndex, onSearchKeyDown, setRowRef, rowId, resultsId, activeRowId } =
     useSearchListKeyboard({
       itemCount: products.length,
@@ -82,7 +159,7 @@ export default function ProductList({
       idPrefix: "product-search",
       onActivate: (index) => {
         const product = products[index];
-        if (product) onSelectProduct?.(product);
+        if (product) setDetailProduct(product);
       },
     });
 
@@ -129,14 +206,13 @@ export default function ProductList({
     body = (
       <table
         id={resultsId}
-        className="product-table w-full min-w-[52rem] md:min-w-full"
+        className="product-table w-full min-w-[54rem] md:min-w-full"
       >
         <thead>
           <tr>
             <th className="col-index text-left">#</th>
-            <th className="text-left">Photo</th>
             <th className="text-left">Name</th>
-            <th className="text-left">Category</th>
+            <th className="col-category text-left">Category</th>
             <th className="text-left">Purchase</th>
             <th className="text-left">Sale</th>
             <th className="text-left">Printed</th>
@@ -155,34 +231,17 @@ export default function ProductList({
               className={activeIndex === index ? "is-keyboard-active" : undefined}
             >
               <td className="col-index text-left">{index + 1}</td>
-              <td className="text-left">
-                {product.imageUrl ? (
-                  <button
-                    type="button"
-                    className="store-thumb store-thumb-sm store-thumb-btn"
-                    onClick={() => setPreviewProduct(product)}
-                    title={`View photo of ${product.name}`}
-                    aria-label={`View photo of ${product.name}`}
-                  >
-                    <img src={productImageSrc(product.imageUrl)} alt="" />
-                  </button>
-                ) : (
-                  <div className="store-thumb store-thumb-sm">
-                    <span>—</span>
-                  </div>
-                )}
-              </td>
               <td className="table-text-size text-left">
                 <button
                   type="button"
                   className="cursor-pointer border-0 bg-transparent p-0 text-left font-bold text-[var(--color-primary)] hover:underline"
-                  onClick={() => onSelectProduct?.(product)}
+                  onClick={() => setDetailProduct(product)}
                 >
                   {product.name}
                 </button>
                 {product.brand ? <div className="cell-muted small">{product.brand}</div> : null}
               </td>
-              <td className="text-left">
+              <td className="col-category text-left">
                 {product.category ? (
                   <span className="category-badge">{product.category}</span>
                 ) : (
@@ -191,22 +250,16 @@ export default function ProductList({
               </td>
               <td className="price text-left">{formatMoney(product.purchasePrice)}</td>
               <td className="price text-left">{formatMoney(product.salePrice)}</td>
-              <td className="price text-left">{formatMoney(product.printRate)}</td>
+              <td className="price text-left">
+                <PrintedValue value={product.printRate} />
+              </td>
               <td className="text-left">
                 <strong>{formatCell(product.currentStock)}</strong>
               </td>
               <td className="cell-muted text-left">{formatCell(product.minimumStockLevel)}</td>
               <td className="text-left">
-                <span
-                  className={`status-badge ${
-                    product.stockStatus === "LOW_STOCK"
-                      ? "inactive"
-                      : product.status === "active"
-                        ? "active"
-                        : "inactive"
-                  }`}
-                >
-                  {product.stockStatus === "LOW_STOCK" ? "Low stock" : formatCell(product.status)}
+                <span className={`status-badge ${statusClass(product)}`}>
+                  {statusLabel(product)}
                 </span>
               </td>
               <td className="w-[1%] whitespace-nowrap pl-2 text-right">
@@ -241,8 +294,11 @@ export default function ProductList({
         />
       </div>
       <div className="product-table-scroll client-table-scroll">{body}</div>
-      {previewProduct ? (
-        <ProductImageModal product={previewProduct} onClose={() => setPreviewProduct(null)} />
+      {detailProduct ? (
+        <ProductDetailModal
+          product={detailProduct}
+          onClose={() => setDetailProduct(null)}
+        />
       ) : null}
     </div>
   );

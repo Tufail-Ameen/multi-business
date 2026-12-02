@@ -2,8 +2,8 @@
  * Phase 3 integration tests — suppliers, purchases, ledger, payments, RBAC, tenancy.
  */
 const assert = require("node:assert/strict");
-const { createApp } = require("../app-http");
-const { runMigrations } = require("../database");
+const { createApp } = require("../src/app");
+const { runMigrations } = require("../src/db/database");
 const { createTestMongo, cleanupTestMongo } = require("./mongo-test-env");
 
 let mongoEnv;

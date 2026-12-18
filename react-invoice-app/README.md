@@ -1,4 +1,4 @@
-# Invoice App (Backend-learning frontend)
+# ShopLedger web (react-invoice-app)
 
 Invoices create karo, products add/remove karo, stock manage karo. UI **Express API** (`localhost:5001`) se baat karti hai.
 

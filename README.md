@@ -1,4 +1,4 @@
-# Multi-Business POS
+# ShopLedger
 
 Multi-tenant invoicing and shop ops for retail, wholesale, and service businesses — invoices, stock, clients, purchases, rate lists, team roles, and isolated workspaces on one platform.
 
@@ -106,7 +106,7 @@ npm run dev
 
 ### Landing
 
-![Landing — multi-business POS](docs/screenshots/landing.png)
+![Landing — ShopLedger](docs/screenshots/landing.png)
 
 ### Login
 
@@ -117,9 +117,9 @@ npm run dev
 ## Repo layout
 
 ```
-multi-business/
-├── react-invoice-app/   # POS frontend (CRA)
-├── node-learning/       # Express API + MongoDB
+shopledger/              # product name (local folder may still be multi-business)
+├── react-invoice-app/   # ShopLedger web (CRA)
+├── node-learning/       # ShopLedger API (Express + MongoDB)
 ├── product-photos/      # Sample catalog images
 ├── docs/screenshots/    # README screenshots
 └── package.json         # npm run install:all · npm run dev

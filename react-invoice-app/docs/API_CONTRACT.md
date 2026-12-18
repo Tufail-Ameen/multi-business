@@ -1,4 +1,4 @@
-# Invoice App — API Contract
+# ShopLedger — API Contract
 
 Base URL: `http://localhost:5000/api/v1` (see `REACT_APP_API_BASE_URL`)
 

@@ -24,7 +24,7 @@ export default function AuthShell({
             <FontAwesomeIcon icon={faFileInvoice} />
           </span>
           <span className="auth-brand-text">
-            <strong>Invoice App</strong>
+            <strong>ShopLedger</strong>
             <small>One platform. Many businesses.</small>
           </span>
         </Link>

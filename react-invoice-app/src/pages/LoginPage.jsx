@@ -30,7 +30,7 @@ export default function LoginPage() {
       description="Enter your credentials to access your secure business workspace."
       footer={
         <p>
-          New to Invoice App? <Link to="/register">Create a business account</Link>
+          New to ShopLedger? <Link to="/register">Create a business account</Link>
         </p>
       }
     >

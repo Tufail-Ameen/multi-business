@@ -32,6 +32,6 @@ test("renders login when unauthenticated", async () => {
       <App />
     </Provider>
   );
-  const brands = await screen.findAllByText(/Invoice App/i);
+  const brands = await screen.findAllByText(/ShopLedger/i);
   expect(brands.length).toBeGreaterThan(0);
 });

@@ -55,13 +55,13 @@ export default function Sidebar() {
   return (
     <aside className="app-sidebar">
       <div className="sidebar-header">
-        <NavLink to="/invoices" className="sidebar-brand" aria-label="Invoice App home">
+        <NavLink to="/invoices" className="sidebar-brand" aria-label="ShopLedger home">
           <span className="sidebar-brand-icon">
             <FontAwesomeIcon icon={faFileInvoice} />
           </span>
           <span className="sidebar-brand-copy">
-            <span className="sidebar-brand-name">Invoice App</span>
-            <span className="sidebar-brand-tagline">Multi-business platform</span>
+            <span className="sidebar-brand-name">ShopLedger</span>
+            <span className="sidebar-brand-tagline">Shop ops platform</span>
           </span>
         </NavLink>
       </div>

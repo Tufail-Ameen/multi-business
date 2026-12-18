@@ -1,7 +1,7 @@
 {
-  "name": "multiple-business",
+  "name": "shopledger",
   "private": true,
-  "description": "Run POS frontend + backend from one folder",
+  "description": "ShopLedger — multi-tenant POS frontend + backend",
   "scripts": {
     "dev": "concurrently -k -n backend,frontend -c blue,green \"npm run dev --prefix node-learning\" \"wait-on tcp:127.0.0.1:5001 && npm start --prefix react-invoice-app\"",
     "install:all": "npm install --prefix node-learning && npm install --prefix react-invoice-app"

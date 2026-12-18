@@ -21,7 +21,7 @@ export default function MobileHeader() {
           <FontAwesomeIcon icon={faFileInvoice} />
         </span>
         <span className="mobile-brand-copy">
-          <span className="mobile-brand-name">Invoice App</span>
+          <span className="mobile-brand-name">ShopLedger</span>
           {pageTitle ? <span className="mobile-brand-page">{pageTitle}</span> : null}
         </span>
       </Link>

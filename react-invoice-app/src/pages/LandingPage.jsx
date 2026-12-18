@@ -185,7 +185,7 @@ function BrandMark() {
         </span>
       )}
       <span>
-        <strong>Invoice App</strong>
+        <strong>ShopLedger</strong>
         <small>One platform. Many businesses.</small>
       </span>
     </>
@@ -198,7 +198,7 @@ function ProductPreview() {
       <div className="preview-topbar">
         <div className="preview-brand">
           <span><FontAwesomeIcon icon={faFileInvoice} /></span>
-          Invoice App
+          ShopLedger
         </div>
         <div className="preview-avatar">ZA</div>
       </div>
@@ -423,7 +423,7 @@ function HeroVisual() {
       {heroReady ? (
         <img
           src="/landing/hero.png"
-          alt="Invoice App dashboard showing invoices, stock and business overview"
+          alt="ShopLedger dashboard showing invoices, stock and business overview"
           className="landing-hero-shot"
         />
       ) : (
@@ -464,7 +464,7 @@ export default function LandingPage() {
     <div className="landing-page">
       <header className={`landing-nav${scrolled ? " is-scrolled" : ""}`}>
         <div className="landing-container landing-nav-inner">
-          <Link to="/" className="landing-brand" aria-label="Invoice App home" onClick={closeMenu}>
+          <Link to="/" className="landing-brand" aria-label="ShopLedger home" onClick={closeMenu}>
             <BrandMark />
           </Link>
 
@@ -508,7 +508,7 @@ export default function LandingPage() {
         <section className="landing-hero">
           <div className="landing-container landing-hero-grid">
             <div className="landing-hero-copy">
-              <div className="landing-kicker">Multi-business platform</div>
+              <div className="landing-kicker">ShopLedger · shop ops platform</div>
               <h1>
                 The workspace every
                 <em> registered business </em>
@@ -805,7 +805,7 @@ export default function LandingPage() {
                   </div>
                 </div>
                 <div className="landing-cta-panel-foot">
-                  Isolated data · Multi-business · No credit card
+                  Isolated data · Multi-business workspaces · No credit card
                 </div>
               </div>
             </div>
@@ -821,8 +821,8 @@ export default function LandingPage() {
                 <BrandMark />
               </Link>
               <p>
-                A multi-business platform for invoicing, inventory, clients, and
-                teams. Register your company and keep every record in one secure workspace.
+                ShopLedger is a multi-business platform for invoicing, inventory,
+                clients, and teams. Register your company and keep every record in one secure workspace.
               </p>
             </div>
             <div>
@@ -847,7 +847,7 @@ export default function LandingPage() {
             </div>
           </div>
           <div className="landing-footer-bottom">
-            <p>© {new Date().getFullYear()} Invoice App. All rights reserved.</p>
+            <p>© {new Date().getFullYear()} ShopLedger. All rights reserved.</p>
             <div>
               <Link to="/login">Sign in</Link>
               <Link to="/register">Create workspace</Link>

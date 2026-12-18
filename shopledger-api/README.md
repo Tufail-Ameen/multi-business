@@ -2,7 +2,7 @@
 
 NestJS (TypeScript) API for ShopLedger — multi-tenant POS / shop ops.
 
-Phases 1–2: env + Mongo, `/health` + `/ready`, auth (login/register/refresh/me/logout), JWT/tenant/permission guards, Express-shaped errors.
+Phases 1–3: env + Mongo, auth/guards, and feature modules (clients, catalog, team, purchases, invoices, orders, rate lists, platform, uploads). Phase 4: the React app talks to this API on port 5002.
 
 ## Setup
 

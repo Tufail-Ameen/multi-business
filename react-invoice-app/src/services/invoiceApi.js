@@ -12,7 +12,7 @@ import {
 import { axiosBaseQuery } from "../lib/rtkBaseQuery";
 
 /**
- * Poori app ka RTK Query API slice — sab routes Express server (localhost:5001) se.
+ * Poori app ka RTK Query API slice — sab routes Nest API (localhost:5002) se.
  */
 export const invoiceApi = createApi({
   reducerPath: "invoiceApi",

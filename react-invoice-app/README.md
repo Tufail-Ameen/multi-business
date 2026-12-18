@@ -1,6 +1,6 @@
 # ShopLedger web (react-invoice-app)
 
-Invoices create karo, products add/remove karo, stock manage karo. UI **Express API** (`localhost:5001`) se baat karti hai.
+Invoices create karo, products add/remove karo, stock manage karo. UI **Nest API** (`localhost:5002`) se baat karti hai.
 
 > `ecommerce/` alag demo hai. **Ye root app** invoices + stock ke liye hai.
 
@@ -30,11 +30,13 @@ Open [http://localhost:3000](http://localhost:3000).
 `.env`:
 
 ```env
-REACT_APP_API_BASE_URL=http://localhost:5001
+REACT_APP_API_BASE_URL=http://localhost:5002
 REACT_APP_ENABLE_MOCK_API=false
 ```
 
-Sab routes (`/clients`, `/products`, `/invoices`, `/inventory/*`) Express server se aati hain.
+Local CRA proxy already Nest (`127.0.0.1:5002`) pe point karta hai, is liye `REACT_APP_API_BASE_URL` khali reh sakta hai.
+
+Sab routes (`/clients`, `/products`, `/invoices`, `/inventory/*`) Nest server se aati hain.
 
 Docs:
 

@@ -15,7 +15,7 @@ Small shops juggle billing, stock, and customers across notebooks or single-tena
 - Multiple companies without leaking data between them
 - Team access limited by role (invoicing, inventory, orders, or owner)
 
-This repo is that system: a React POS UI plus a Node/Express + MongoDB API with real multi-tenant isolation.
+This repo is that system: a React POS UI plus a NestJS + MongoDB API with real multi-tenant isolation. Express (`node-learning` on `:5001`) stays available in parallel during the Nest migration.
 
 ---
 
@@ -23,9 +23,9 @@ This repo is that system: a React POS UI plus a Node/Express + MongoDB API with 
 
 ```
 ┌─────────────────────┐     JWT + X-Business-Id      ┌──────────────────────┐
-│  react-invoice-app  │ ───────────────────────────► │    node-learning     │
-│  CRA · RTK Query    │                              │  Express · MongoDB   │
-│  :3000              │ ◄─────────────────────────── │  :5001               │
+│  react-invoice-app  │ ───────────────────────────► │   shopledger-api     │
+│  CRA · RTK Query    │                              │  NestJS · MongoDB    │
+│  :3000              │ ◄─────────────────────────── │  :5002               │
 └─────────────────────┘         REST JSON            └──────────┬───────────┘
                                                                 │
                                                      Platform admin
@@ -49,7 +49,7 @@ This repo is that system: a React POS UI plus a Node/Express + MongoDB API with 
 | Area | Tech |
 |------|------|
 | Frontend | React 18, React Router, Redux Toolkit + RTK Query, Formik/Yup, Axios, Bootstrap/custom CSS |
-| Backend | Node.js, Express, MongoDB native driver |
+| Backend | NestJS, TypeScript, MongoDB (Mongoose connection + native collections) |
 | Auth | HS256 JWT (access + refresh), scrypt passwords |
 | Deploy | Frontend on Vercel · API (Vercel/server-ready) |
 
@@ -81,18 +81,20 @@ npm run install:all
 Copy env files:
 
 ```bash
+cp shopledger-api/.env.example shopledger-api/.env
 cp node-learning/.env.example node-learning/.env
 cp react-invoice-app/.env.example react-invoice-app/.env
 ```
 
-Set at least `MONGODB_URI`, `JWT_ACCESS_SECRET`, and `JWT_REFRESH_SECRET` in `node-learning/.env`. Keep `REACT_APP_API_BASE_URL=http://127.0.0.1:5001` for local API.
+Set at least `MONGODB_URI`, `JWT_ACCESS_SECRET`, and `JWT_REFRESH_SECRET` in `shopledger-api/.env` (same values as the Express API). Leave `REACT_APP_API_BASE_URL` empty locally so CRA proxies to Nest on `:5002`.
 
 ```bash
 npm run dev
 ```
 
 - Frontend: [http://localhost:3000](http://localhost:3000)
-- Backend: [http://127.0.0.1:5001](http://127.0.0.1:5001)
+- Nest API: [http://127.0.0.1:5002](http://127.0.0.1:5002)
+- Legacy Express API (optional, parallel): [http://127.0.0.1:5001](http://127.0.0.1:5001) via `npm run dev:express`
 
 ### Demo login (seeded / test env)
 
@@ -138,8 +140,9 @@ Deeper docs:
 | Command | What it does |
 |---------|----------------|
 | `npm run install:all` | Install root + frontend + Express + Nest deps |
-| `npm run dev` | Start Express API then CRA (concurrently) |
-| `npm run dev:nest` | Start Nest API on port 5002 |
+| `npm run dev` | Start Nest API on `:5002`, then CRA (proxied to Nest) |
+| `npm run dev:nest` | Start Nest API only |
+| `npm run dev:express` | Start the legacy Express API on `:5001` |
 | `npm test` (in `node-learning/`) | Unit + in-memory integration tests |
 
 ---

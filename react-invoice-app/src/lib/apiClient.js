@@ -1,7 +1,7 @@
 import axios from "axios";
 import { tokenStore } from "./tokenStore";
 
-// Dev: empty → CRA proxy (package.json) forwards to 127.0.0.1:5001 (no CORS).
+// Dev: empty → CRA proxy (package.json) forwards to 127.0.0.1:5002 Nest API (no CORS).
 // Prod: set REACT_APP_API_BASE_URL to your API origin.
 export const API_BASE_URL = process.env.REACT_APP_API_BASE_URL ?? "";
 

@@ -24,7 +24,7 @@ export class IdentityService {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
   }
 
-  private publicBusiness(business: BusinessDoc, role: RoleDoc | null) {
+  publicBusiness(business: BusinessDoc, role: RoleDoc | null = null) {
     return {
       id: business.id,
       name: business.name,

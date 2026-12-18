@@ -1,8 +1,9 @@
-import { applyDecorators, UseGuards } from '@nestjs/common';
-import { JwtAuthGuard } from '../guards/jwt-auth.guard.js';
-import { TenantGuard } from '../guards/tenant.guard.js';
+import { SetMetadata } from '@nestjs/common';
+import { TENANT_ROUTE_KEY } from './tenant-route.metadata.js';
 
-/** Authenticate + resolve X-Business-Id (Express `tenantRoute`). */
+export { TENANT_ROUTE_KEY };
+
+/** Mark a route as tenant-scoped so the global TenantGuard resolves X-Business-Id. */
 export function TenantRoute() {
-  return applyDecorators(UseGuards(JwtAuthGuard, TenantGuard));
+  return SetMetadata(TENANT_ROUTE_KEY, true);
 }

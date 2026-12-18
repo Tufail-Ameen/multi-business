@@ -18,6 +18,7 @@ import { IdentityService } from './identity.service.js';
     PermissionGuard,
     PlatformAdminGuard,
     { provide: APP_GUARD, useClass: JwtAuthGuard },
+    { provide: APP_GUARD, useClass: TenantGuard },
     { provide: APP_GUARD, useClass: PermissionGuard },
   ],
   exports: [

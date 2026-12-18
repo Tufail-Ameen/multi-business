@@ -41,6 +41,14 @@ export class PermissionGuard implements CanActivate {
       return true;
     }
 
+    if (!req.tenant) {
+      throw new AppError(
+        400,
+        'BUSINESS_CONTEXT_REQUIRED',
+        'X-Business-Id is required',
+      );
+    }
+
     const permissions = req.tenant.role ? req.tenant.role.permissions : [];
     if (!hasBusinessPermission(permissions, permission)) {
       throw new AppError(

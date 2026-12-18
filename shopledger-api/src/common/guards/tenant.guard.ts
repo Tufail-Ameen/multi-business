@@ -1,4 +1,5 @@
 import { CanActivate, ExecutionContext, Injectable } from '@nestjs/common';
+import { Reflector } from '@nestjs/core';
 import { InjectConnection } from '@nestjs/mongoose';
 import type { Request } from 'express';
 import type { Connection } from 'mongoose';
@@ -11,15 +12,30 @@ import type {
 } from '../types/auth.types.js';
 import { getDb } from '../../database/mongo.js';
 import { IdentityService } from '../../auth/identity.service.js';
+import { IS_PUBLIC_KEY } from '../decorators/public.decorator.js';
+import { TENANT_ROUTE_KEY } from '../decorators/tenant-route.metadata.js';
 
 @Injectable()
 export class TenantGuard implements CanActivate {
   constructor(
+    private readonly reflector: Reflector,
     @InjectConnection() private readonly connection: Connection,
     private readonly identity: IdentityService,
   ) {}
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
+    const isPublic = this.reflector.getAllAndOverride<boolean>(IS_PUBLIC_KEY, [
+      context.getHandler(),
+      context.getClass(),
+    ]);
+    if (isPublic) return true;
+
+    const isTenantRoute = this.reflector.getAllAndOverride<boolean>(
+      TENANT_ROUTE_KEY,
+      [context.getHandler(), context.getClass()],
+    );
+    if (!isTenantRoute) return true;
+
     const req = context
       .switchToHttp()
       .getRequest<Request & { auth: AuthContext; tenant?: TenantContext }>();

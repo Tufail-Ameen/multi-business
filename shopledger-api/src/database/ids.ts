@@ -5,6 +5,22 @@ export function newId(): string {
   return randomUUID();
 }
 
+export async function nextTenantId(
+  db: Db,
+  collectionName: string,
+  businessId: string,
+  { session }: { session?: ClientSession } = {},
+): Promise<number> {
+  const lastRecord = await db
+    .collection(collectionName)
+    .find({ businessId }, session ? { session } : {})
+    .sort({ id: -1 })
+    .limit(1)
+    .toArray();
+
+  return lastRecord.length ? Number(lastRecord[0].id) + 1 : 1;
+}
+
 export function slugify(value: string): string {
   return String(value || '')
     .trim()

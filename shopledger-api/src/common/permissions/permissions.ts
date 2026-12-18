@@ -196,6 +196,15 @@ export function hasBusinessPermission(
   return grantedPermissions.includes(requiredPermission);
 }
 
+export function slugifyRoleName(name: unknown): string {
+  return String(name || '')
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '_')
+    .replace(/^_+|_+$/g, '')
+    .slice(0, 64);
+}
+
 export function sanitizeBusinessPermissions(
   permissions: unknown,
   { allowWildcard = false }: { allowWildcard?: boolean } = {},

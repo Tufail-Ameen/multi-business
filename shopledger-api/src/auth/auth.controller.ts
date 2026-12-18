@@ -41,4 +41,13 @@ export class AuthController {
   ) {
     return this.auth.logout(auth, body ?? {});
   }
+
+  @Post('auth/switch-business')
+  @HttpCode(200)
+  switchBusiness(
+    @CurrentAuth() auth: AuthContext,
+    @Body() body: Record<string, unknown>,
+  ) {
+    return this.auth.switchBusiness(auth, body ?? {});
+  }
 }

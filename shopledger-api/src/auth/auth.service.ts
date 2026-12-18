@@ -386,4 +386,55 @@ export class AuthService {
 
     return { data: { message: 'Logged out successfully' } };
   }
+
+  async switchBusiness(auth: AuthContext, body: Record<string, unknown>) {
+    const db = getDb(this.connection);
+    const secrets = this.tokenSecrets();
+    const businessId = body.businessId;
+    if (typeof businessId !== 'string' || !businessId) {
+      throw new AppError(400, 'BUSINESS_ID_REQUIRED', 'businessId is required');
+    }
+
+    const business = (await db.collection('businesses').findOne({
+      id: businessId,
+    })) as BusinessDoc | null;
+    if (!business) {
+      throw new AppError(404, 'BUSINESS_NOT_FOUND', 'Business not found');
+    }
+    if (business.status !== 'active') {
+      throw new AppError(403, 'BUSINESS_SUSPENDED', 'Business is suspended');
+    }
+    if (
+      !auth.user.isPlatformAdmin &&
+      !(await this.identity.getMembershipContext(auth.user.id, businessId))
+    ) {
+      throw new AppError(
+        403,
+        'BUSINESS_ACCESS_DENIED',
+        'You do not have access to this business',
+      );
+    }
+    if (auth.user.isPlatformAdmin) {
+      const platformRole = await this.identity.getPlatformRole(auth.user);
+      if (
+        !platformRole ||
+        !platformRole.permissions.includes(PLATFORM_MANAGE_BUSINESSES)
+      ) {
+        throw new AppError(
+          403,
+          'PLATFORM_ACCESS_DENIED',
+          'Explicit platform.manage_businesses permission is required',
+        );
+      }
+    }
+
+    const tokens = await issueTokens({
+      db,
+      user: auth.user,
+      activeBusinessId: businessId,
+      ...secrets,
+    });
+    const user = await this.identity.buildUserResponse(auth.user, businessId);
+    return { data: { user, tokens } };
+  }
 }

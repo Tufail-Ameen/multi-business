@@ -87,11 +87,11 @@ export async function ensureBusinessSettings(
   const existing = await db
     .collection('business_settings')
     .findOne({ businessId }, session ? { session } : undefined);
-  if (existing) return existing;
+  if (existing) return existing as Record<string, any>;
 
   const settings = defaultBusinessSettings(businessId);
   await db
     .collection('business_settings')
     .insertOne(settings, session ? { session } : undefined);
-  return settings;
+  return settings as Record<string, any>;
 }

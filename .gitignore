@@ -1,5 +1,6 @@
 node_modules
 .DS_Store
+github-profile/
 .env
 .env.local
 .env.development.local

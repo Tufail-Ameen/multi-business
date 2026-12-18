@@ -1,7 +1,7 @@
 {
-  "name": "shopledger-api",
+  "name": "node-learning",
   "version": "1.0.0",
-  "description": "ShopLedger API — Express + MongoDB",
+  "description": "ShopLedger legacy Express API (being replaced by shopledger-api)",
   "scripts": {
     "start": "node app.js",
     "dev": "node --watch app.js",

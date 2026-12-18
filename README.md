@@ -119,10 +119,11 @@ npm run dev
 ```
 shopledger/              # product name (local folder may still be multi-business)
 ├── react-invoice-app/   # ShopLedger web (CRA)
-├── node-learning/       # ShopLedger API (Express + MongoDB)
+├── shopledger-api/      # ShopLedger NestJS API (TypeScript) — new
+├── node-learning/       # Legacy Express API (port 5001)
 ├── product-photos/      # Sample catalog images
 ├── docs/screenshots/    # README screenshots
-└── package.json         # npm run install:all · npm run dev
+└── package.json         # npm run install:all · npm run dev · npm run dev:nest
 ```
 
 Deeper docs:
@@ -136,8 +137,9 @@ Deeper docs:
 
 | Command | What it does |
 |---------|----------------|
-| `npm run install:all` | Install root + frontend + backend deps |
-| `npm run dev` | Start API then CRA (concurrently) |
+| `npm run install:all` | Install root + frontend + Express + Nest deps |
+| `npm run dev` | Start Express API then CRA (concurrently) |
+| `npm run dev:nest` | Start Nest API on port 5002 |
 | `npm test` (in `node-learning/`) | Unit + in-memory integration tests |
 
 ---

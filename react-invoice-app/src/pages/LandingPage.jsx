@@ -17,6 +17,7 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { Link } from "react-router-dom";
+import { useAuth } from "../auth/AuthContext";
 import cosmaticsImage2 from "../Images/5051056d-2cbe-45fe-8da1-49cfb4e8f669.png";
 import "./LandingPage.css";
 
@@ -434,9 +435,11 @@ function HeroVisual() {
 }
 
 export default function LandingPage() {
+  const { isAuthenticated, isLoading, isPlatformAdmin, logout } = useAuth();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [openFaq, setOpenFaq] = useState(0);
+  const workspacePath = isPlatformAdmin ? "/platform/businesses" : "/invoices";
 
   useEffect(() => {
     document.documentElement.style.scrollBehavior = "smooth";
@@ -460,6 +463,11 @@ export default function LandingPage() {
 
   const closeMenu = () => setMenuOpen(false);
 
+  const handleSignOut = async () => {
+    closeMenu();
+    await logout();
+  };
+
   return (
     <div className="landing-page">
       <header className={`landing-nav${scrolled ? " is-scrolled" : ""}`}>
@@ -475,10 +483,23 @@ export default function LandingPage() {
           </nav>
 
           <div className="landing-nav-actions">
-            <Link to="/login" className="landing-link-button">Sign in</Link>
-            <Link to="/register" className="landing-button landing-button-small">
-              Register business
-            </Link>
+            {!isLoading && (isAuthenticated ? (
+              <>
+                <button type="button" className="landing-link-button" onClick={handleSignOut}>
+                  Sign out
+                </button>
+                <Link to={workspacePath} className="landing-button landing-button-small">
+                  Open workspace
+                </Link>
+              </>
+            ) : (
+              <>
+                <Link to="/login" className="landing-link-button">Sign in</Link>
+                <Link to="/register" className="landing-button landing-button-small">
+                  Register business
+                </Link>
+              </>
+            ))}
             <button
               type="button"
               className="landing-menu-toggle"
@@ -497,10 +518,23 @@ export default function LandingPage() {
           {NAV_LINKS.map(([href, label]) => (
             <a key={href} href={href} onClick={closeMenu}>{label}</a>
           ))}
-          <Link to="/login" onClick={closeMenu}>Sign in</Link>
-          <Link to="/register" className="landing-button" onClick={closeMenu}>
-            Register your business
-          </Link>
+          {!isLoading && (isAuthenticated ? (
+            <>
+              <button type="button" className="landing-mobile-signout" onClick={handleSignOut}>
+                Sign out
+              </button>
+              <Link to={workspacePath} className="landing-button" onClick={closeMenu}>
+                Open workspace
+              </Link>
+            </>
+          ) : (
+            <>
+              <Link to="/login" onClick={closeMenu}>Sign in</Link>
+              <Link to="/register" className="landing-button" onClick={closeMenu}>
+                Register your business
+              </Link>
+            </>
+          ))}
         </div>
       )}
 
@@ -772,9 +806,15 @@ export default function LandingPage() {
                   <Link to="/register" className="landing-button landing-button-light">
                     Get started now <FontAwesomeIcon icon={faArrowRight} />
                   </Link>
-                  <Link to="/login" className="landing-cta-signin">
-                    Already registered? Sign in
-                  </Link>
+                  {!isLoading && (isAuthenticated ? (
+                    <Link to={workspacePath} className="landing-cta-signin">
+                      Open workspace
+                    </Link>
+                  ) : (
+                    <Link to="/login" className="landing-cta-signin">
+                      Already registered? Sign in
+                    </Link>
+                  ))}
                 </div>
               </div>
 
@@ -835,8 +875,19 @@ export default function LandingPage() {
             <div>
               <h4>Platform</h4>
               <a href="#who-its-for">Who it’s for</a>
-              <Link to="/register">Register a business</Link>
-              <Link to="/login">Owner sign in</Link>
+              {!isLoading && (isAuthenticated ? (
+                <>
+                  <Link to={workspacePath}>Open workspace</Link>
+                  <button type="button" className="landing-footer-action" onClick={handleSignOut}>
+                    Sign out
+                  </button>
+                </>
+              ) : (
+                <>
+                  <Link to="/register">Register a business</Link>
+                  <Link to="/login">Owner sign in</Link>
+                </>
+              ))}
             </div>
             <div>
               <h4>Workspace</h4>
@@ -849,8 +900,19 @@ export default function LandingPage() {
           <div className="landing-footer-bottom">
             <p>© {new Date().getFullYear()} ShopLedger. All rights reserved.</p>
             <div>
-              <Link to="/login">Sign in</Link>
-              <Link to="/register">Create workspace</Link>
+              {!isLoading && (isAuthenticated ? (
+                <>
+                  <Link to={workspacePath}>Open workspace</Link>
+                  <button type="button" className="landing-footer-action" onClick={handleSignOut}>
+                    Sign out
+                  </button>
+                </>
+              ) : (
+                <>
+                  <Link to="/login">Sign in</Link>
+                  <Link to="/register">Create workspace</Link>
+                </>
+              ))}
             </div>
           </div>
         </div>

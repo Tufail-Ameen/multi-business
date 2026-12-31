@@ -104,9 +104,16 @@
   font-weight: 650;
 }
 
+button.landing-link-button {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
 .landing-nav-links a:hover,
 .landing-link-button:hover,
-.landing-footer a:hover {
+.landing-footer a:hover,
+.landing-footer button:hover {
   color: var(--color-primary);
 }
 
@@ -137,13 +144,23 @@
   backdrop-filter: blur(18px);
 }
 
-.landing-mobile-menu a {
+.landing-mobile-menu a,
+.landing-mobile-signout {
   padding: 14px 4px;
   color: var(--color-text);
   text-decoration: none;
   font-size: 18px;
   font-weight: 700;
   border-bottom: 1px solid var(--color-border);
+}
+
+.landing-mobile-signout {
+  width: 100%;
+  border-top: 0;
+  border-left: 0;
+  border-right: 0;
+  background: none;
+  text-align: left;
 }
 
 .landing-mobile-menu .landing-button {
@@ -1610,13 +1627,22 @@
 }
 
 .landing-footer-grid a,
-.landing-footer-grid span {
+.landing-footer-grid span,
+.landing-footer-grid .landing-footer-action {
   display: block;
   margin-bottom: 10px;
   color: var(--color-text-muted);
   font-size: 13px;
   font-weight: 600;
   text-decoration: none;
+}
+
+.landing-footer-action {
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
 }
 
 .landing-brand-footer .landing-brand-mark,
@@ -1646,7 +1672,8 @@
   gap: 22px;
 }
 
-.landing-footer-bottom a {
+.landing-footer-bottom a,
+.landing-footer-bottom .landing-footer-action {
   color: var(--color-text-muted);
   font-size: 12px;
   font-weight: 650;
